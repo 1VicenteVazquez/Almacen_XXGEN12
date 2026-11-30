@@ -1,6 +1,6 @@
 package com.vicente.almacen.controllers;
 
-import com.vicente.almacen.dto.ProblemaDoc;
+import com.vicente.almacen.docs.ProblemaDoc;
 import com.vicente.almacen.dto.reportes.ReporteVentasSucursalResponse;
 import com.vicente.almacen.services.reportes.ReporteService;
 import io.swagger.v3.oas.annotations.Operation;

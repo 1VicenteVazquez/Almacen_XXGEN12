@@ -1,6 +1,6 @@
 package com.vicente.almacen.controllers;
 
-import com.vicente.almacen.dto.ProblemaDoc;
+import com.vicente.almacen.docs.ProblemaDoc;
 import com.vicente.almacen.dto.sucursales.SucursalRequest;
 import com.vicente.almacen.dto.sucursales.SucursalResponse;
 import com.vicente.almacen.services.sucursales.SucursalService;
