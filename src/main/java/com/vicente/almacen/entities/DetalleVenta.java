@@ -7,10 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.hibernate.dialect.unique.CreateTableUniqueDelegate;
-
 import java.math.BigDecimal;
-import java.net.PortUnreachableException;
 
 @Entity
 @Table(name = "DETALLE_VENTA")
@@ -61,9 +58,5 @@ public class DetalleVenta {
 
     public BigDecimal subtotal(){
         return precioProducto.multiply(BigDecimal.valueOf(cantidadProducto));
-    }
-
-    public BigDecimal getS() {
-        return null;
     }
 }

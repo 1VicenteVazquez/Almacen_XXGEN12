@@ -1,6 +1,6 @@
 package com.vicente.almacen.controllers;
 
-import com.vicente.almacen.dto.ProblemaDoc;
+import com.vicente.almacen.docs.ProblemaDoc;
 import com.vicente.almacen.dto.ventas.VentaResponse;
 import com.vicente.almacen.dto.ventas.VentasRequest;
 import com.vicente.almacen.services.ventas.VentaService;

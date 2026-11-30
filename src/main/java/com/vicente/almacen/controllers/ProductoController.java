@@ -1,6 +1,6 @@
 package com.vicente.almacen.controllers;
 
-import com.vicente.almacen.dto.ProblemaDoc;
+import com.vicente.almacen.docs.ProblemaDoc;
 import com.vicente.almacen.dto.productos.ProductoRequest;
 import com.vicente.almacen.dto.productos.ProductoResponse;
 import com.vicente.almacen.services.productos.ProductoService;
@@ -16,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 
 import java.math.BigDecimal;
 import java.util.List;

@@ -71,31 +71,18 @@ public class VentaServiceImpl implements VentaService {
         log.info("Registrando venta en sucursal con id: {}", request.idSucursal());
 
         // sucursal debe existir
-        Sucursal sucursal = sucursalRepository.findById(request.idSucursal())
-                .orElseThrow(() -> new RecursoNoEncontradoException(
-                        "Sucursal no encontrada con id: " + request.idSucursal()));
+        Sucursal sucursal = obtenerSucursal(request.idSucursal());
 
         Venta venta = Venta.crear(sucursal);
 
         // x cada producto: buscar, validar stock, descontar, crear detalle
         for (DetalleVentaRequest item : request.productos()) {
 
-            Producto producto = productoRepository.findById(item.idProducto())
-                    .orElseThrow(() -> new RecursoNoEncontradoException(
-                            "Producto no encontrado con id: " + item.idProducto()));
-
-            if (item.cantidadProducto() > producto.getCantidad()) {
-                log.error("Stock insuficiente para '{}': solicitado {}, disponible {}",
-
-                        producto.getNombre(), item.cantidadProducto(), producto.getCantidad());
-                throw new DatoInvalidoException(
-                        "Stock insuficiente para '" + producto.getNombre()
-                                + "'. Disponible: " + producto.getCantidad()
-                                + ", solicitado: " + item.cantidadProducto());
-            }
+            Producto producto = obtenerProducto(item.idProducto());
+            validarStockDisponible(producto, item.cantidadProducto());
 
             producto.descontarCantidad(item.cantidadProducto());
-            venta.agregarDetalle(DetalleVenta.crear(producto, item.cantidadProducto()));
+            venta.agregarDetalle(ventaMapper.crearDetalle(producto, item.cantidadProducto()));
         }
 
         // Guardar venta + detalles
@@ -124,5 +111,28 @@ public class VentaServiceImpl implements VentaService {
 
         ventaRepository.saveAndFlush(venta);
         log.info("Venta {} cancelada y stock devuelto", id);
+    }
+
+    private Sucursal obtenerSucursal(Long id) {
+        return sucursalRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "Sucursal no encontrada con id: " + id));
+    }
+
+    private Producto obtenerProducto(Long id) {
+        return productoRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "Producto no encontrado con id: " + id));
+    }
+
+    private void validarStockDisponible(Producto producto, Integer cantidadSolicitada) {
+        if (cantidadSolicitada > producto.getCantidad()) {
+            log.warn("Stock insuficiente para '{}': solicitado {}, disponible {}",
+                    producto.getNombre(), cantidadSolicitada, producto.getCantidad());
+            throw new DatoInvalidoException(
+                    "Stock insuficiente para '" + producto.getNombre()
+                            + "'. Disponible: " + producto.getCantidad()
+                            + ", solicitado: " + cantidadSolicitada);
+        }
     }
 }

@@ -1,4 +1,4 @@
-package com.vicente.almacen.dto;
+package com.vicente.almacen.docs;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
